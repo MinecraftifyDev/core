@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/minecraftify.png" alt="Minecraftify Logo" width="160" />
+  <img src="docs/minecraftify.png" alt="Minecraftify Logo" width="240" />
   <h1>Minecraftify Core</h1>
   <p>The core in-game dashboard mod for the <strong>Minecraftify</strong> modpack.</p>
 </div>

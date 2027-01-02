@@ -34,6 +34,7 @@ public final class ModSettingsManager {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
     public static final class Settings {
+        public boolean setupComplete = false;
         public String activeProfile = "BALANCED";
         public boolean allowChunkyPreGen = false;
         public int chunkyRadius = 1000;
@@ -65,6 +66,7 @@ public final class ModSettingsManager {
     public static Settings copySettings(Settings src) {
         Settings copy = new Settings();
         copy.activeProfile = src.activeProfile;
+        copy.setupComplete = src.setupComplete;
         copy.allowChunkyPreGen = src.allowChunkyPreGen;
         copy.chunkyRadius = src.chunkyRadius;
         copy.c2meThreadedGen = src.c2meThreadedGen;

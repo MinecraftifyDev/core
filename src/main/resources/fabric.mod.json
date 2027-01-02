@@ -7,7 +7,7 @@
   "authors": [
     "Minecraftify"
   ],
-  "license": "MIT",
+  "license": "Unlicense",
   "icon": "assets/minecraftify-core/icon.png",
   "environment": "client",
   "entrypoints": {

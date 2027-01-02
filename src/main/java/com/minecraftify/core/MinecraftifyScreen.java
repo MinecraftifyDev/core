@@ -10,6 +10,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.resources.Identifier;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -119,7 +120,9 @@ public final class MinecraftifyScreen extends Screen {
     private static final int COLOR_CYAN = 0xFF58A6FF;
     private static final int COLOR_SCROLL_TRACK = 0x552D333B;
     private static final int COLOR_SCROLL_THUMB = 0xAA6E7681;
-
+    private static final Identifier BANNER_TEXTURE = Identifier.fromNamespaceAndPath("minecraftify-core", "minecraftify.png");
+    private static final int BANNER_W = 160; 
+    private static final int BANNER_H = 32;  
     private static final int KEY_UP = 265;
     private static final int KEY_DOWN = 264;
     private static final int KEY_PAGE_UP = 266;
@@ -1046,6 +1049,18 @@ public final class MinecraftifyScreen extends Screen {
         int y = this.contentTop + 6;
         int lineStep = 14;
         int maxW = this.panelWidth - 24;
+
+        // Render wide banner centered at the top of the System tab
+        int bannerX = this.panelLeft + (this.panelWidth - BANNER_W) / 2;
+        graphics.blit(
+                net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
+                BANNER_TEXTURE,
+                bannerX, y,
+                0.0f, 0.0f,
+                BANNER_W, BANNER_H,
+                BANNER_W, BANNER_H
+        );
+        y += BANNER_H + 8;
 
         SystemStats.ensureUpdated();
         SystemStats.ensureGpuCached();

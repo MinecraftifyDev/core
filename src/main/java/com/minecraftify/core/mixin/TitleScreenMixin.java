@@ -4,6 +4,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.minecraftify.core.ConflictGuard;
 import com.minecraftify.core.MinecraftifyScreen;
+import com.minecraftify.core.ModSettingsManager;
+import com.minecraftify.core.SetupWizardScreen;
 import com.minecraftify.core.SystemStats;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
@@ -22,6 +24,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(TitleScreen.class)
 public abstract class TitleScreenMixin extends Screen {
+    private static boolean minecraftify$wizardShownThisLaunch = false;
+
     protected TitleScreenMixin(Component title) {
         super(title);
     }
@@ -37,8 +41,6 @@ public abstract class TitleScreenMixin extends Screen {
         int buttonWidth = Math.max(76, this.font.width(label) + 12);
         int buttonHeight = 20;
 
-        // Track the bottom-center Options/Quit row dynamically so it blends natively
-        // even if Mod Menu or another mod shifts vertical positions.
         String optionsText = Component.translatable("menu.options").getString();
         String quitText = Component.translatable("menu.quit").getString();
         int optionsLeft = this.width / 2 - 100;
@@ -58,11 +60,9 @@ public abstract class TitleScreenMixin extends Screen {
             }
         }
 
-        // Place right beside Quit Game on the bottom-center row (4px vanilla gap).
         int x = quitRight + 4;
         int y = rowY;
 
-        // Avoid overlapping any existing widget (e.g. Mod Menu or icon buttons).
         for (int attempt = 0; attempt < 4; attempt++) {
             AbstractWidget blocker = findOverlap(x, y, buttonWidth, buttonHeight);
             if (blocker == null) {
@@ -71,7 +71,6 @@ public abstract class TitleScreenMixin extends Screen {
             x = blocker.getX() + blocker.getWidth() + 4;
         }
 
-        // If right side would clip past screen edge, try the left side of Options...
         if (x + buttonWidth > this.width - 4) {
             int leftX = optionsLeft - buttonWidth - 4;
             for (int attempt = 0; attempt < 4; attempt++) {
@@ -91,6 +90,13 @@ public abstract class TitleScreenMixin extends Screen {
         }).pos(x, y).size(buttonWidth, buttonHeight).build();
 
         this.addRenderableWidget(button);
+
+        if (!minecraftify$wizardShownThisLaunch
+                && !ModSettingsManager.get().setupComplete
+                && this.minecraft != null) {
+            minecraftify$wizardShownThisLaunch = true;
+            this.minecraft.execute(() -> this.minecraft.gui.setScreen(new SetupWizardScreen(this)));
+        }
     }
 
     private AbstractWidget findOverlap(int x, int y, int w, int h) {
